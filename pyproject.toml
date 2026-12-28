@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtm-drift-detector"
+version = "1.0.0"
+description = "FRD-to-RTM semantic drift detector with offline LLM clause verifier."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Lesley Cherian", email = "lesleycherianoffice@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+rtm-drift = "rtm_drift_detector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
