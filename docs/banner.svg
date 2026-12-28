@@ -1,27 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="rtm-drift-detector hero banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="rtm-drift-detector banner">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090D1A"/>
-      <stop offset="55%" stop-color="#131932"/>
-      <stop offset="100%" stop-color="#28112B"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#180926"/>
+      <stop offset="50%" stop-color="#2A123F"/>
+      <stop offset="100%" stop-color="#4B1F6F"/>
     </linearGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FBCFE8"/>
-      <stop offset="50%" stop-color="#F472B6"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+    <linearGradient id="titleG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F1EDF7"/>
+      <stop offset="60%" stop-color="#C6B6DD"/>
+      <stop offset="100%" stop-color="#9C86B9"/>
     </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="30%" r="44%">
+      <stop offset="0%" stop-color="#C6B6DD" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2A123F" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="270" rx="18" fill="url(#bgGrad)"/>
-  <rect x="18" y="18" width="1164" height="234" rx="14" fill="none" stroke="#831843" stroke-width="1.5"/>
-  <text x="56" y="88" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" fill="url(#titleGrad)">rtm-drift-detector</text>
-  <text x="56" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#E2E8F0">FRD-to-RTM Numeric & Scope Drift Detector + LLM Clause Verifier</text>
-  <rect x="56" y="156" width="340" height="68" rx="10" fill="#151D38" stroke="#4C1D95"/>
-  <text x="74" y="182" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F9A8D4">ID-LINK BASELINE</text>
-  <text x="74" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#FB7185">100.0%</text>
-  <rect x="416" y="156" width="340" height="68" rx="10" fill="#151D38" stroke="#4C1D95"/>
-  <text x="434" y="182" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F9A8D4">SEMANTIC VERIFIER</text>
-  <text x="434" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#34D399">72/76</text>
-  <rect x="776" y="156" width="368" height="68" rx="10" fill="#151D38" stroke="#4C1D95"/>
-  <text x="794" y="182" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F9A8D4">PROSE BOUNDARY</text>
-  <text x="794" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#FBBF24">4 cases</text>
+  <rect width="1200" height="270" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="270" rx="18" fill="url(#glow)"/>
+  <rect x="18" y="18" width="1164" height="234" rx="14" fill="none" stroke="#9C86B9" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="56" y="88" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" fill="url(#titleG)">rtm-drift-detector</text>
+  <text x="56" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#C6B6DD">FRD-to-RTM Numeric &amp; Scope Drift Detector + Offline LLM Clause Verifier</text>
+  <rect x="56" y="152" width="336" height="74" rx="12" fill="#180926" fill-opacity="0.82" stroke="#9C86B9" stroke-opacity="0.5"/>
+  <text x="74" y="180" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#9C86B9">ID-LINK BASELINE</text>
+  <text x="74" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#C6B6DD">100.0% linked (0/76 caught)</text>
+  <rect x="416" y="152" width="336" height="74" rx="12" fill="#180926" fill-opacity="0.82" stroke="#9C86B9" stroke-opacity="0.5"/>
+  <text x="434" y="180" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#9C86B9">SEMANTIC VERIFIER</text>
+  <text x="434" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#F1EDF7">72/76 exact (0 FP)</text>
+  <rect x="776" y="152" width="368" height="74" rx="12" fill="#180926" fill-opacity="0.82" stroke="#9C86B9" stroke-opacity="0.5"/>
+  <text x="794" y="180" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#9C86B9">MEASUREMENT BOUNDARY</text>
+  <text x="794" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#C6B6DD">4 prose escapes (5.3%)</text>
 </svg>

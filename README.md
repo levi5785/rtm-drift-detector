@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/levi5785/rtm-drift-detector/actions/workflows/ci.yml"><img src="https://github.com/levi5785/rtm-drift-detector/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://levi5785.github.io/rtm-drift-detector/"><img src="https://img.shields.io/badge/Interactive-Explorer-ec4899?style=flat" alt="Interactive Explorer"></a>
+  <a href="https://levi5785.github.io/rtm-drift-detector/"><img src="https://img.shields.io/badge/Interactive-Explorer-4B1F6F?style=flat" alt="Interactive Explorer"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3776AB?style=flat" alt="Python 3.11-3.13"></a>
   <a href="docs/metrics.json"><img src="https://img.shields.io/badge/Tests-76%20passing%20(98.2%25%20cov)-10B981?style=flat" alt="76 tests passing, 98.2% coverage"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-64748B?style=flat" alt="MIT License"></a>

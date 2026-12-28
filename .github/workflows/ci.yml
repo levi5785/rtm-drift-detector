@@ -2,9 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -59,9 +60,14 @@ jobs:
       - name: Publish CI summary
         if: always()
         run: |
-          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -f coverage.json ]; then
             echo "### rtm-drift-detector (Python ${{ matrix.python-version }})" >> "$GITHUB_STEP_SUMMARY"
-            python -c "import json; c=json.load(open('coverage.json')); print(f'- Tests: {c["tests_total"]} (failed: {c["tests_failed"]})'); print(f'- Line coverage: {c["coverage_line_pct"]}%')" >> "$GITHUB_STEP_SUMMARY"
+            python - << 'PYEOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          c = json.load(open("coverage.json", encoding="utf-8"))
+          print(f"- Tests: {c['tests_total']} (failed: {c['tests_failed']})")
+          print(f"- Line coverage: {c['coverage_line_pct']}%")
+          PYEOF
           fi
 
       - name: Upload test and coverage artifacts
