@@ -1,0 +1,1 @@
+"enforce_numeric_equality: true\nenforce_operator_equality: true\nenforce_currency_unit: true\nllm_extraction_verifier: offline_strict\n"
