@@ -1,0 +1,562 @@
+[
+  {
+    "req_id": "FRD-001",
+    "story_id": "JIRA-1000",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-002",
+    "story_id": "JIRA-1001",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-003",
+    "story_id": "JIRA-1002",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-004",
+    "story_id": "JIRA-1003",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-005",
+    "story_id": "JIRA-1004",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-006",
+    "story_id": "JIRA-1005",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-007",
+    "story_id": "JIRA-1006",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-008",
+    "story_id": "JIRA-1007",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-009",
+    "story_id": "JIRA-1008",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-010",
+    "story_id": "JIRA-1009",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-011",
+    "story_id": "JIRA-1010",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-012",
+    "story_id": "JIRA-1011",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-013",
+    "story_id": "JIRA-1012",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-014",
+    "story_id": "JIRA-1013",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-015",
+    "story_id": "JIRA-1014",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-016",
+    "story_id": "JIRA-1015",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-017",
+    "story_id": "JIRA-1016",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-018",
+    "story_id": "JIRA-1017",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-019",
+    "story_id": "JIRA-1018",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-020",
+    "story_id": "JIRA-1019",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-021",
+    "story_id": "JIRA-1020",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-022",
+    "story_id": "JIRA-1021",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-023",
+    "story_id": "JIRA-1022",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-024",
+    "story_id": "JIRA-1023",
+    "id_matrix": "100% LINKED",
+    "detected": "threshold_mutation",
+    "gt": "threshold_mutation"
+  },
+  {
+    "req_id": "FRD-025",
+    "story_id": "JIRA-1024",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-026",
+    "story_id": "JIRA-1025",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-027",
+    "story_id": "JIRA-1026",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-028",
+    "story_id": "JIRA-1027",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-029",
+    "story_id": "JIRA-1028",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-030",
+    "story_id": "JIRA-1029",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-031",
+    "story_id": "JIRA-1030",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-032",
+    "story_id": "JIRA-1031",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-033",
+    "story_id": "JIRA-1032",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-034",
+    "story_id": "JIRA-1033",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-035",
+    "story_id": "JIRA-1034",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-036",
+    "story_id": "JIRA-1035",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-037",
+    "story_id": "JIRA-1036",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-038",
+    "story_id": "JIRA-1037",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-039",
+    "story_id": "JIRA-1038",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-040",
+    "story_id": "JIRA-1039",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-041",
+    "story_id": "JIRA-1040",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-042",
+    "story_id": "JIRA-1041",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-043",
+    "story_id": "JIRA-1042",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-044",
+    "story_id": "JIRA-1043",
+    "id_matrix": "100% LINKED",
+    "detected": "operator_flip",
+    "gt": "operator_flip"
+  },
+  {
+    "req_id": "FRD-045",
+    "story_id": "JIRA-1044",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-046",
+    "story_id": "JIRA-1045",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-047",
+    "story_id": "JIRA-1046",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-048",
+    "story_id": "JIRA-1047",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-049",
+    "story_id": "JIRA-1048",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-050",
+    "story_id": "JIRA-1049",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-051",
+    "story_id": "JIRA-1050",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-052",
+    "story_id": "JIRA-1051",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-053",
+    "story_id": "JIRA-1052",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-054",
+    "story_id": "JIRA-1053",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-055",
+    "story_id": "JIRA-1054",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-056",
+    "story_id": "JIRA-1055",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-057",
+    "story_id": "JIRA-1056",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-058",
+    "story_id": "JIRA-1057",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-059",
+    "story_id": "JIRA-1058",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-060",
+    "story_id": "JIRA-1059",
+    "id_matrix": "100% LINKED",
+    "detected": "unit_currency_drift",
+    "gt": "unit_currency_drift"
+  },
+  {
+    "req_id": "FRD-061",
+    "story_id": "JIRA-1060",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-062",
+    "story_id": "JIRA-1061",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-063",
+    "story_id": "JIRA-1062",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-064",
+    "story_id": "JIRA-1063",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-065",
+    "story_id": "JIRA-1064",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-066",
+    "story_id": "JIRA-1065",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-067",
+    "story_id": "JIRA-1066",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-068",
+    "story_id": "JIRA-1067",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-069",
+    "story_id": "JIRA-1068",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-070",
+    "story_id": "JIRA-1069",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-071",
+    "story_id": "JIRA-1070",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-072",
+    "story_id": "JIRA-1071",
+    "id_matrix": "100% LINKED",
+    "detected": "scope_drop",
+    "gt": "scope_drop"
+  },
+  {
+    "req_id": "FRD-073",
+    "story_id": "JIRA-1072",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "unstructured_prose_nuance"
+  },
+  {
+    "req_id": "FRD-074",
+    "story_id": "JIRA-1073",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "unstructured_prose_nuance"
+  },
+  {
+    "req_id": "FRD-075",
+    "story_id": "JIRA-1074",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "unstructured_prose_nuance"
+  },
+  {
+    "req_id": "FRD-076",
+    "story_id": "JIRA-1075",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "unstructured_prose_nuance"
+  },
+  {
+    "req_id": "FRD-077",
+    "story_id": "JIRA-1076",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "aligned"
+  },
+  {
+    "req_id": "FRD-078",
+    "story_id": "JIRA-1077",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "aligned"
+  },
+  {
+    "req_id": "FRD-079",
+    "story_id": "JIRA-1078",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "aligned"
+  },
+  {
+    "req_id": "FRD-080",
+    "story_id": "JIRA-1079",
+    "id_matrix": "100% LINKED",
+    "detected": "aligned",
+    "gt": "aligned"
+  }
+]

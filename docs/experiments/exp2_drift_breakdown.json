@@ -1,0 +1,6 @@
+{
+  "threshold_mutation": 24,
+  "operator_flip": 20,
+  "unit_currency_drift": 16,
+  "scope_drop": 12
+}

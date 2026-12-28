@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rtm-drift-detector :: Technical Case Study Explorer</title>
+<style>
+  :root {
+    --bg: #090d1a;
+    --bg-card: rgba(18, 25, 45, 0.78);
+    --border: rgba(244, 114, 182, 0.22);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --pink: #f43f8e;
+    --pink-soft: #f9a8d4;
+    --rose-glow: rgba(244, 63, 142, 0.34);
+    --nav-bg: linear-gradient(90deg, #fce7f3 0%, #fbcfe8 55%, #f9a8d4 100%);
+    --nav-text: #1e1b2e;
+  }
+  [data-theme="light"] {
+    --bg: #fdf2f8;
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --border: rgba(219, 39, 119, 0.2);
+    --text: #0f172a;
+    --muted: #475569;
+    --pink: #db2777;
+    --pink-soft: #be185d;
+    --rose-glow: rgba(219, 39, 119, 0.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(circle at 82% 14%, var(--rose-glow), transparent 34%),
+      radial-gradient(circle at 14% 48%, rgba(168, 85, 247, 0.16), transparent 38%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
+  /* Floating blush pill navbar inspired by editorial neon-noir layout */
+  .pill-nav {
+    max-width: 820px; margin: 0 auto 38px;
+    background: var(--nav-bg); color: var(--nav-text);
+    border-radius: 999px; padding: 8px 14px 8px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    box-shadow: 0 10px 34px rgba(244, 63, 142, 0.28);
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 0.92rem; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 16px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
+  .nav-links a { color: var(--nav-text); text-decoration: none; opacity: 0.85; }
+  .nav-links a:hover { opacity: 1; text-decoration: underline; }
+  .nav-cta {
+    background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff;
+    border: none; border-radius: 999px; padding: 7px 16px; font-size: 0.8rem;
+    font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  /* Split Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 32px;
+    align-items: center; margin-bottom: 34px;
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--pink-soft); font-weight: 700;
+  }
+  h1 { margin: 8px 0 8px; font-size: 2.35rem; line-height: 1.15; letter-spacing: -0.02em; }
+  .cursor-sub { color: var(--pink-soft); font-size: 1.18rem; font-weight: 700; margin: 0 0 14px; }
+  .hero-desc { color: var(--muted); font-size: 0.96rem; margin: 0 0 22px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff;
+    padding: 10px 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 700; font-size: 0.88rem; box-shadow: 0 6px 24px rgba(244, 63, 142, 0.42);
+  }
+  .btn-ghost {
+    background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+    padding: 9px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+  }
+  .emblem-box {
+    display: flex; justify-content: center; align-items: center;
+    filter: drop-shadow(0 0 28px rgba(244, 63, 142, 0.42));
+  }
+  /* Gradient Tech Ribbon */
+  .ribbon {
+    background: linear-gradient(90deg, rgba(76, 29, 149, 0.65), rgba(190, 24, 93, 0.78), rgba(157, 23, 77, 0.68));
+    border-top: 1px solid rgba(249, 168, 212, 0.25);
+    border-bottom: 1px solid rgba(249, 168, 212, 0.25);
+    padding: 13px 20px; margin: 0 -20px 38px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 28px;
+  }
+  .rib-item { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; color: #fdf2f8; }
+  .rib-dot { width: 8px; height: 8px; border-radius: 50%; background: #f9a8d4; box-shadow: 0 0 10px #f9a8d4; }
+  /* KPI Bento */
+  .section-head { text-align: center; margin: 0 0 22px; }
+  .section-head h2 { margin: 0; font-size: 1.55rem; color: var(--pink-soft); }
+  .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .bento {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 34px;
+  }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    backdrop-filter: blur(12px); border-radius: 16px; padding: 20px;
+  }
+  .kpi-l { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .kpi-v { font-size: 1.75rem; font-weight: 800; margin: 6px 0 2px; }
+  .kpi-s { font-size: 0.84rem; color: var(--muted); }
+  /* Explorer Table */
+  .search-bar {
+    background: rgba(9, 13, 26, 0.65); color: var(--text); border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 999px; min-width: 280px; margin-bottom: 16px;
+  }
+  [data-theme="light"] .search-bar { background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+  th { color: var(--pink-soft); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  /* ADR Cards */
+  .adr-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-top: 26px;
+  }
+  .adr-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px;
+  }
+  .adr-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--pink-soft); }
+  .adr-card h4 { margin: 8px 0 6px; font-size: 0.98rem; }
+  .adr-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); }
+  .adr-pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: rgba(244, 63, 142, 0.16); color: var(--pink-soft); font-size: 0.74rem; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="pill-nav">
+    <span class="brand">LESLEY CHERIAN</span>
+    <div class="nav-links">
+      <a href="https://levi5785.github.io/">PORTFOLIO</a>
+      <a href="#kpis">METRICS</a>
+      <a href="#explorer">EXPLORER</a>
+      <a href="#adrs">DECISIONS</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/levi5785/rtm-drift-detector">GitHub Repo</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">TECHNICAL CASE STUDY // levi5785</div>
+      <h1>rtm-drift-detector</h1>
+      <p class="cursor-sub">FRD-to-RTM Numeric & Scope Drift Detector + LLM Clause Verifier|</p>
+      <p class="hero-desc">A requirement-ID coverage matrix checks only whether every FRD ID has a linked Jira story and UAT test ID, so it structurally cannot detect silent threshold, operator, currency, or scope drift introduced during Agile decomposition or AI-assisted user-story drafting.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#explorer">Inspect Audited Findings</a>
+        <a class="btn-ghost" href="https://levi5785.github.io/">Back to Hub</a>
+        <button class="btn-ghost" id="themeBtn" type="button">Light / Dark</button>
+      </div>
+    </div>
+    <div class="emblem-box">
+      <svg width="260" height="240" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luminous fintech fan emblem">
+        <defs>
+          <radialGradient id="fanGlow" cx="50%" cy="62%" r="55%">
+            <stop offset="0%" stop-color="#f43f8e" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#ec4899" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#090d1a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="blade" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbcfe8"/>
+            <stop offset="55%" stop-color="#f472b6"/>
+            <stop offset="100%" stop-color="#be185d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="130" cy="135" r="102" fill="url(#fanGlow)"/>
+        <path d="M130 170 L30 98 A120 120 0 0 1 230 98 Z" fill="url(#blade)" opacity="0.92"/>
+        <path d="M130 170 L54 84 M130 170 L84 68 M130 170 L114 58 M130 170 L146 58 M130 170 L176 68 M130 170 L206 84" stroke="#090d1a" stroke-width="2" opacity="0.42"/>
+        <circle cx="130" cy="170" r="24" fill="#1e1b2e" stroke="#f9a8d4" stroke-width="2.5"/>
+        <circle cx="130" cy="170" r="9" fill="#f43f8e"/>
+        <text x="130" y="218" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#f9a8d4">75 TESTS // 97.6% COV</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="ribbon"><span class="rib-item"><span class="rib-dot"></span>Python 3.11</span><span class="rib-item"><span class="rib-dot"></span>FRD / RTM</span><span class="rib-item"><span class="rib-dot"></span>Jira / Confluence</span><span class="rib-item"><span class="rib-dot"></span>Azure OpenAI Guard</span><span class="rib-item"><span class="rib-dot"></span>Agile UAT</span></div>
+
+  <div class="section-head" id="kpis">
+    <h2>Verified Measurements</h2>
+    <p>Every figure below is machine-checked offline against committed experiment receipts.</p>
+  </div>
+  <section class="bento">
+    <div class="card"><div class="kpi-l">ID-LINK BASELINE</div><div class="kpi-v" style="color:#FB7185">100.0%</div><div class="kpi-s">320/320 linked (0 caught)</div></div>
+    <div class="card"><div class="kpi-l">SEMANTIC VERIFIER</div><div class="kpi-v" style="color:#34D399">72/76</div><div class="kpi-s">0 false positives</div></div>
+    <div class="card"><div class="kpi-l">PROSE BOUNDARY</div><div class="kpi-v" style="color:#FBBF24">4 cases</div><div class="kpi-s">Qualitative wording</div></div>
+    <div class="card"><div class="kpi-l">VERIFIED SUITE</div><div class="kpi-v" style="color:#f9a8d4">75 tests</div><div class="kpi-s">97.6% line coverage, zero network</div></div>
+  </section>
+
+  <section class="card" id="explorer">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <h3 style="margin:0;color:var(--pink-soft);">Interactive Audit Records</h3>
+      <input class="search-bar" id="q" type="search" placeholder="Filter by ID, class, or status...">
+    </div>
+    <div style="overflow-x:auto;"><table><thead><tr><th>req id</th><th>story id</th><th>id matrix</th><th>detected</th><th>gt</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <div class="section-head" id="adrs" style="margin-top:40px;">
+    <h2>Architecture Decisions</h2>
+    <p>Explicit trade-offs and measurement boundaries documented in docs/adr/.</p>
+  </div>
+  <section class="adr-grid"><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-001</span><span class="adr-year">2026</span></div><h4>ADR-001: Clause Grammar</h4><p>Operator + unit + numeric extraction</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-002</span><span class="adr-year">2026</span></div><h4>ADR-002: LLM Draft Gate</h4><p>Blocks 72 drifted AI-drafted stories</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-003</span><span class="adr-year">2026</span></div><h4>ADR-003: Scope Preservation</h4><p>Catches dropped [AUDIT_REQUIRED] tags</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-004</span><span class="adr-year">2026</span></div><h4>ADR-004: Zero-FP Alignment</h4><p>0 false positives on 244 aligned links</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-005</span><span class="adr-year">2026</span></div><h4>ADR-005: Prose Boundary</h4><p>4 qualitative nuance cases bounded</p><span class="adr-pill">Verified Decision</span></div></section>
+</div>
+
+<script>
+const DATA = {"metrics": {"total_requirements": 320, "id_linked_pct": 100.0, "true_drifts": 76, "exact_matches": 72, "exact_accuracy_pct": 94.7, "false_positives": 0, "prose_nuance_missed": 4, "llm_drafts_blocked": 72, "tests_total": 75, "coverage_line_pct": 97.6}, "rows": [{"req_id": "FRD-001", "story_id": "JIRA-1000", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-002", "story_id": "JIRA-1001", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-003", "story_id": "JIRA-1002", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-004", "story_id": "JIRA-1003", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-005", "story_id": "JIRA-1004", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-006", "story_id": "JIRA-1005", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-007", "story_id": "JIRA-1006", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-008", "story_id": "JIRA-1007", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-009", "story_id": "JIRA-1008", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-010", "story_id": "JIRA-1009", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-011", "story_id": "JIRA-1010", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-012", "story_id": "JIRA-1011", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-013", "story_id": "JIRA-1012", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-014", "story_id": "JIRA-1013", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-015", "story_id": "JIRA-1014", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-016", "story_id": "JIRA-1015", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-017", "story_id": "JIRA-1016", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-018", "story_id": "JIRA-1017", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-019", "story_id": "JIRA-1018", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-020", "story_id": "JIRA-1019", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-021", "story_id": "JIRA-1020", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-022", "story_id": "JIRA-1021", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-023", "story_id": "JIRA-1022", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-024", "story_id": "JIRA-1023", "id_matrix": "100% LINKED", "detected": "threshold_mutation", "gt": "threshold_mutation"}, {"req_id": "FRD-025", "story_id": "JIRA-1024", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-026", "story_id": "JIRA-1025", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-027", "story_id": "JIRA-1026", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-028", "story_id": "JIRA-1027", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-029", "story_id": "JIRA-1028", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-030", "story_id": "JIRA-1029", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-031", "story_id": "JIRA-1030", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-032", "story_id": "JIRA-1031", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-033", "story_id": "JIRA-1032", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-034", "story_id": "JIRA-1033", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-035", "story_id": "JIRA-1034", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-036", "story_id": "JIRA-1035", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-037", "story_id": "JIRA-1036", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-038", "story_id": "JIRA-1037", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-039", "story_id": "JIRA-1038", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-040", "story_id": "JIRA-1039", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-041", "story_id": "JIRA-1040", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-042", "story_id": "JIRA-1041", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-043", "story_id": "JIRA-1042", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-044", "story_id": "JIRA-1043", "id_matrix": "100% LINKED", "detected": "operator_flip", "gt": "operator_flip"}, {"req_id": "FRD-045", "story_id": "JIRA-1044", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-046", "story_id": "JIRA-1045", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-047", "story_id": "JIRA-1046", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-048", "story_id": "JIRA-1047", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-049", "story_id": "JIRA-1048", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-050", "story_id": "JIRA-1049", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-051", "story_id": "JIRA-1050", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-052", "story_id": "JIRA-1051", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-053", "story_id": "JIRA-1052", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-054", "story_id": "JIRA-1053", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-055", "story_id": "JIRA-1054", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-056", "story_id": "JIRA-1055", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-057", "story_id": "JIRA-1056", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-058", "story_id": "JIRA-1057", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-059", "story_id": "JIRA-1058", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-060", "story_id": "JIRA-1059", "id_matrix": "100% LINKED", "detected": "unit_currency_drift", "gt": "unit_currency_drift"}, {"req_id": "FRD-061", "story_id": "JIRA-1060", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-062", "story_id": "JIRA-1061", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-063", "story_id": "JIRA-1062", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-064", "story_id": "JIRA-1063", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-065", "story_id": "JIRA-1064", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-066", "story_id": "JIRA-1065", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-067", "story_id": "JIRA-1066", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-068", "story_id": "JIRA-1067", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-069", "story_id": "JIRA-1068", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-070", "story_id": "JIRA-1069", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-071", "story_id": "JIRA-1070", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-072", "story_id": "JIRA-1071", "id_matrix": "100% LINKED", "detected": "scope_drop", "gt": "scope_drop"}, {"req_id": "FRD-073", "story_id": "JIRA-1072", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "unstructured_prose_nuance"}, {"req_id": "FRD-074", "story_id": "JIRA-1073", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "unstructured_prose_nuance"}, {"req_id": "FRD-075", "story_id": "JIRA-1074", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "unstructured_prose_nuance"}, {"req_id": "FRD-076", "story_id": "JIRA-1075", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "unstructured_prose_nuance"}, {"req_id": "FRD-077", "story_id": "JIRA-1076", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "aligned"}, {"req_id": "FRD-078", "story_id": "JIRA-1077", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "aligned"}, {"req_id": "FRD-079", "story_id": "JIRA-1078", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "aligned"}, {"req_id": "FRD-080", "story_id": "JIRA-1079", "id_matrix": "100% LINKED", "detected": "aligned", "gt": "aligned"}]};
+const COLS = ["req_id", "story_id", "id_matrix", "detected", "gt"];
+function render() {
+  const s = document.getElementById("q").value.trim().toLowerCase();
+  const rows = DATA.rows.filter(r => !s || JSON.stringify(r).toLowerCase().includes(s));
+  document.getElementById("tb").innerHTML = rows.map(r => "<tr>" + COLS.map(c => `<td>${r[c]}</td>`).join("") + "</tr>").join("");
+}
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("themeBtn").addEventListener("click", () => {
+  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+});
+render();
+</script>
+</body>
+</html>

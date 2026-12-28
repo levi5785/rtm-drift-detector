@@ -1,0 +1,24 @@
+{
+  "title": "ID-Link RTM Matrix vs. Semantic Constraint Verifier (320 Requirements)",
+  "labels": [
+    "Threshold",
+    "Operator",
+    "Currency/Unit",
+    "Scope Drop"
+  ],
+  "series_a_name": "ID-Link Matrix Caught (0)",
+  "series_a": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "series_b_name": "Semantic Verifier Caught (72)",
+  "series_b": [
+    24,
+    20,
+    16,
+    12
+  ],
+  "ylabel": "Drifts (count)"
+}

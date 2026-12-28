@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "total_requirements": 320,
+    "id_linked_pct": 100.0,
+    "true_drifts": 76,
+    "exact_matches": 72,
+    "exact_accuracy_pct": 94.7,
+    "false_positives": 0,
+    "prose_nuance_missed": 4,
+    "llm_drafts_blocked": 72,
+    "tests_total": 75,
+    "coverage_line_pct": 97.6
+  },
+  "anchors": {
+    "total_requirements": "320 requirements",
+    "id_linked_pct": "100.0%",
+    "true_drifts": "76** semantic",
+    "exact_matches": "72 of 76",
+    "exact_accuracy_pct": "94.7%",
+    "false_positives": "0 false positives",
+    "prose_nuance_missed": "4 unstructured-prose",
+    "llm_drafts_blocked": "72 drifted AI drafts",
+    "tests_total": "75 tests",
+    "coverage_line_pct": "97.6%"
+  },
+  "checked_documents": [
+    "README.md"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "total_requirements": 320,
+  "id_linked_pct": 100.0,
+  "true_drifts": 76,
+  "exact_matches": 72,
+  "exact_accuracy_pct": 94.7,
+  "false_positives": 0,
+  "prose_nuance_missed": 4
+}
