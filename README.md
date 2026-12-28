@@ -28,7 +28,7 @@ Four questions this repository answers that a standard Requirements Traceability
 - **100.0% ID-link coverage hides all 76 semantic drifts:** across **320 requirements**, every FRD ID links cleanly to a Jira story and UAT test ID, yet **23.8%** of the backlog (`76` items) carries a silent control mutation that passes standard RTM sign-off untouched.
 - **The semantic verifier itself misses 4 unstructured-prose mutations (5.3% escape rate):** it catches **72 of 76** drifts (**94.7%** exact accuracy, **0 false positives**), blocking **72 drifted AI drafts** before sprint commitment. The remaining 4 cases alter qualitative timing language without modifying any numeric, unit, operator, or compliance token.
 - **Zero false positives on 244 aligned requirements is not proof of zero error at enterprise scale:** `244 aligned` clean pairs establish a **0.41%** resolution floor (`1/244`) and a **1.23%** Rule-of-Three upper false-positive bound (`3/244`). Teams scaling to 10,000+ requirements per year should run this verifier in advisory mode alongside periodic human sampling until the sample size tightens that bound.
-- **Credibility check:** **75 tests**, **97.6%** line coverage, zero runtime dependencies, zero network calls, and every figure in this README is machine-checked directly against `docs/metrics.json` by `tools/check_numbers.py` in CI.
+- **Credibility check:** **76 tests**, **98.2%** line coverage, zero runtime dependencies, zero network calls, and every figure in this README is machine-checked directly against `docs/metrics.json` by `tools/check_numbers.py` in CI.
 
 ## Quickstart
 
@@ -153,7 +153,7 @@ rtm-drift-detector/
 ├── experiments/run_all.py          # Deterministic experiment runner
 ├── sql/audit_views.sql             # Relational schema for RTM audit persistence
 ├── src/rtm_drift_detector/         # Core clause parser, verifier engine, and CLI
-├── tests/test_properties.py        # 75 unittest property & CLI exit-code tests
+├── tests/test_properties.py        # 76 unittest property & CLI exit-code tests
 └── tools/                          # Hygiene, AST lint, coverage runner, receipt checker
 ```
 
@@ -172,7 +172,7 @@ Run `make verify` to execute `hygiene`, `lint`, `test`, and `receipts`. `tools/c
 | **Python 3.11+ (stdlib only)** | Clause parser, verifier engine, CLI, AST coverage | Zero external runtime dependencies guarantees deterministic CI across Python 3.11, 3.12, and 3.13 |
 | **Compiled Regex Grammar** | `(operator, unit, value)` + compliance-tag extraction | Sub-millisecond deterministic diffing with zero false positives on clean story rephrasing |
 | **SQL Schema (`sql/audit_views.sql`)** | Relational RTM audit table definition | Mirrors Oracle / SQL Server enterprise RTM tracking tables used in banking delivery |
-| **GitHub Actions Matrix + Receipts** | Hygiene, AST lint, 75 tests, CLI exit-code check, receipt guard | Prevents silent README number drift and broken CLI flags from ever merging |
+| **GitHub Actions Matrix + Receipts** | Hygiene, AST lint, 76 tests, CLI exit-code check, receipt guard | Prevents silent README number drift and broken CLI flags from ever merging |
 
 1. [ADR-001: Canonical Requirement Clause Grammar](docs/adr/ADR-001-canonical-clause-grammar.md)
 2. [ADR-002: Offline LLM Clause-Drafting Verification Gate](docs/adr/ADR-002-llm-draft-verification-gate.md)
