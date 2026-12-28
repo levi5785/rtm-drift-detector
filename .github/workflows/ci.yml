@@ -45,10 +45,24 @@ jobs:
       - name: Verify committed README receipts
         run: python tools/check_numbers.py
 
-      - name: Smoke-test CLI audit
+      - name: Smoke-test CLI audit and exit codes
         env:
           PYTHONPATH: src
-        run: python -m rtm_drift_detector.cli audit --allow-faults
+        run: |
+          python -m rtm_drift_detector.cli audit --allow-faults
+          set +e
+          python -m rtm_drift_detector.cli audit >/dev/null
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+
+      - name: Publish CI summary
+        if: always()
+        run: |
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            echo "### rtm-drift-detector (Python ${{ matrix.python-version }})" >> "$GITHUB_STEP_SUMMARY"
+            python -c "import json; c=json.load(open('coverage.json')); print(f'- Tests: {c["tests_total"]} (failed: {c["tests_failed"]})'); print(f'- Line coverage: {c["coverage_line_pct"]}%')" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload test and coverage artifacts
         if: always()

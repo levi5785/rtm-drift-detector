@@ -1,4 +1,4 @@
-"""Verify every anchored metric phrase in docs/metrics.json directly against README.md."""
+"""Verify every anchored metric phrase in docs/metrics.json against README.md."""
 
 from __future__ import annotations
 
@@ -20,9 +20,9 @@ def main() -> int:
             failures.append(f"Missing companion document: {doc_rel}")
 
     for key, val in payload["metrics"].items():
-        patterns = payload["anchors"].get(key, [])
-        if not patterns:
-            failures.append(f"No anchors for metric {key}={val}")
+        patterns = payload["anchors"].get(key)
+        if not isinstance(patterns, list) or not patterns:
+            failures.append(f"Invalid or missing anchor list for metric {key}={val}")
             continue
         cands = [p.format(val) for p in patterns]
         if not any(c in readme_norm for c in cands):

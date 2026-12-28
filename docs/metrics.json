@@ -1,27 +1,83 @@
 {
   "metrics": {
     "total_requirements": 320,
+    "aligned_requirements": 244,
     "id_linked_pct": 100.0,
     "true_drifts": 76,
+    "drift_share_pct": 23.8,
     "exact_matches": 72,
     "exact_accuracy_pct": 94.7,
     "false_positives": 0,
     "prose_nuance_missed": 4,
+    "escape_rate_pct": 5.3,
     "llm_drafts_blocked": 72,
-    "tests_total": 75,
-    "coverage_line_pct": 97.6
+    "threshold_mutation": 24,
+    "operator_flip": 20,
+    "unit_currency_drift": 16,
+    "scope_drop": 12,
+    "resolution_floor_pct": 0.41,
+    "upper_fpr_pct": 1.23,
+    "tests_total": 76,
+    "coverage_line_pct": 98.2
   },
   "anchors": {
-    "total_requirements": "320 requirements",
-    "id_linked_pct": "100.0%",
-    "true_drifts": "76** semantic",
-    "exact_matches": "72 of 76",
-    "exact_accuracy_pct": "94.7%",
-    "false_positives": "0 false positives",
-    "prose_nuance_missed": "4 unstructured-prose",
-    "llm_drafts_blocked": "72 drifted AI drafts",
-    "tests_total": "75 tests",
-    "coverage_line_pct": "97.6%"
+    "total_requirements": [
+      "320 requirements"
+    ],
+    "aligned_requirements": [
+      "244 aligned"
+    ],
+    "id_linked_pct": [
+      "100.0% ID-link"
+    ],
+    "true_drifts": [
+      "76 semantic drifts"
+    ],
+    "drift_share_pct": [
+      "23.8%"
+    ],
+    "exact_matches": [
+      "72 of 76"
+    ],
+    "exact_accuracy_pct": [
+      "94.7%"
+    ],
+    "false_positives": [
+      "0 false positives"
+    ],
+    "prose_nuance_missed": [
+      "4 unstructured-prose"
+    ],
+    "escape_rate_pct": [
+      "5.3% escape rate"
+    ],
+    "llm_drafts_blocked": [
+      "72 drifted AI drafts"
+    ],
+    "threshold_mutation": [
+      "| Numeric Threshold Mutation | 24 |"
+    ],
+    "operator_flip": [
+      "| Boundary Operator Flip | 20 |"
+    ],
+    "unit_currency_drift": [
+      "| Unit / Currency Drift | 16 |"
+    ],
+    "scope_drop": [
+      "| Audit-Scope Tag Drop | 12 |"
+    ],
+    "resolution_floor_pct": [
+      "0.41%"
+    ],
+    "upper_fpr_pct": [
+      "1.23%"
+    ],
+    "tests_total": [
+      "76 tests"
+    ],
+    "coverage_line_pct": [
+      "98.2%"
+    ]
   },
   "checked_documents": [
     "README.md"

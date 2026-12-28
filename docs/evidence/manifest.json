@@ -1,0 +1,14 @@
+{
+  "commands": [
+    {
+      "cmd": "PYTHONPATH=src python3 -m rtm_drift_detector.cli audit --allow-faults",
+      "exit_code": 0,
+      "stdout": "rtm-drift-detector | FRD-to-RTM Semantic Drift Audit\n==========================================================================\nDrift Class                             Total   ID-Matrix   Verifier\n--------------------------------------------------------------------------\nNumeric Threshold Mutation                 24           0         24\nBoundary Operator Flip (>= vs >)           20           0         20\nUnit / Currency Drift (AED vs USD)         16           0         16\nAudit-Scope Tag Drop                       12           0         12\nUnstructured Prose Nuance (Boundary)        4           0          0\n--------------------------------------------------------------------------\nTOTAL DRIFTS                               76           0         72\n==========================================================================\nRequirements: 320 | ID-Link Coverage: 100.0% | Verifier Accuracy: 94.7% | False Positives: 0\n"
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 -m rtm_drift_detector.cli verify-clause --frd 'Require dual approval when amount >= USD 50000' --story 'Require dual approval when amount >= USD 75000'",
+      "exit_code": 2,
+      "stdout": "{\"verified\": false, \"reason\": \"threshold_mutation\"}\n"
+    }
+  ]
+}
